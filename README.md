@@ -1,7 +1,8 @@
 # SOC Analyst Simulation: Port Scan Detection
 
 ## Overview
-This project simulates a SOC analyst identifying and analyzing suspicious reconnaissance behavior in a controlled lab environment. An Nmap SYN scan was generated and captured in Wireshark, then reviewed to identify scanning patterns and suspicious packet behavior.
+
+This project demonstrates network traffic analysis using Wireshark in a controlled lab environment. A TCP SYN scan was performed using Nmap, and the resulting traffic was captured and analyzed to identify reconnaissance behavior at the packet level.
 
 ## Tools Used
 - Kali Linux
@@ -15,54 +16,70 @@ This project simulates a SOC analyst identifying and analyzing suspicious reconn
 - Network Mode: NAT
 
 ## Scenario Summary
-A TCP SYN scan was generated using Nmap. Wireshark was used to capture the traffic and isolate SYN packets associated with scanning behavior. The packet pattern was then reviewed to assess whether the behavior was consistent with reconnaissance activity.
+A TCP SYN scan was initiated using Nmap against an external host (`scanme.nmap.org`). Wireshark was used to capture network traffic and apply filters to isolate SYN packets associated with scanning activity.
 
 ## Skills Demonstrated
-- Live packet capture
-- Wireshark filtering
-- TCP flag analysis
-- Reconnaissance identification
-- Packet-level investigation
-- Security documentation
+- Packet capture and analysis
+- TCP flag inspection
+- Identification of reconnaissance activity
+- Wireshark filtering techniques
+- Network behavior analysis
+- Security-focused documentation
 
 ## Key Findings
-- Activity observed: TCP SYN port scan
-- Tool used: Nmap
-- Detection method: Wireshark packet capture and TCP flag filtering
-- Outcome: Traffic pattern was consistent with reconnaissance behavior
+
+- Source IP: 192.168.239.128
+- Destination IP: 45.33.32.156 (scanme.nmap.org)
+- Activity: TCP SYN scan (reconnaissance)
+- Protocols Observed: TCP, ARP
+- Detection Method: Wireshark packet capture and filtering
+- Conclusion: Traffic indicates active port scanning behavior consistent with reconnaissance techniques
+
+## Analysis
+
+### TCP SYN Scan Detection
+A SYN scan was performed using Nmap to identify open ports on a target system. Using the Wireshark filter:
+
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+
+multiple outbound SYN packets were observed without completing the TCP handshake. This behavior is consistent with reconnaissance scanning, where the attacker probes ports without establishing full connections.
+
+### Packet Inspection
+Detailed packet analysis revealed:
+- Ethernet frame structure
+- IPv4 addressing (source and destination)
+- TCP header fields including SYN flags
+
+This confirms that the traffic originates from the attacker system and is targeting external services.
+
+### ARP Traffic
+ARP packets were observed in the capture, showing broadcast communication used for MAC address resolution within the local network. These packets are normal but provide context for baseline network behavior.
 
 ## Project Structure
-```text
 soc-analyst-port-scan-detection/
 ├── README.md
 ├── scenario/
 ├── investigation/
 ├── evidence/
-│   └── screenshots/
+│ └── screenshots/
 ├── detection/
 └── lessons-learned.md
 
+## Screenshots
 
-### `scenario/scenario-description.md`
+### SYN Scan Detection
+![SYN Scan](evidence/screenshots/syn-scan.png)
 
-```md
-# Scenario Description
+### Packet Details
+![Packet Details](evidence/screenshots/packet-details.png)
 
-## Objective
-Simulate suspicious reconnaissance activity and analyze it from a SOC analyst perspective using packet capture and protocol filtering.
+### Mixed Traffic
+![Mixed Traffic](evidence/screenshots/mixed-traffic.png)
 
-## Environment
-- Platform: VMware Workstation Pro
-- Operating System: Kali Linux
-- Tooling:
-  - Wireshark
-  - Nmap
+### ARP Traffic
+![ARP Traffic](evidence/screenshots/arp-traffic.png)
 
-## Activity Performed
-A TCP SYN scan will be generated using Nmap and captured in Wireshark for analysis.
+## Conclusion
+The observed traffic demonstrates classic reconnaissance behavior through a TCP SYN scan. This type of activity is commonly used by attackers to identify open ports before exploitation. Early detection of such patterns is critical in a SOC environment to prevent further stages of an attack.
 
-## Analyst Goal
-- Capture suspicious traffic
-- Filter SYN packets
-- Identify scanning patterns
-- Document evidence of reconnaissance behavior
+---

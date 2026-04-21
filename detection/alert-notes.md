@@ -4,10 +4,17 @@
 Wireshark
 
 ## Detection Method
-Traffic was captured live and filtered to isolate SYN packets associated with a TCP SYN scan.
+Live packet capture with display filter targeting SYN packets:
 
-## Filter Strategy
-The display filter used for review will focus on SYN packets associated with new connection attempts.
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+
+## Key Indicators
+- Burst of SYN packets
+- Multiple destination ports
+- No full TCP handshake completion
 
 ## Analyst Insight
-A burst of SYN packets across multiple ports is a strong indicator of reconnaissance activity and is commonly associated with Nmap scanning.
+This pattern is a strong indicator of a TCP SYN scan. In a production SOC, this activity would likely trigger alerts in IDS/IPS systems such as Suricata.
+
+## Recommendation
+Monitor and correlate similar activity across multiple hosts to identify potential scanning campaigns.

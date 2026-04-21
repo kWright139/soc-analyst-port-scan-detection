@@ -1,13 +1,13 @@
 # Incident Timeline
 
 | Time | Event Description |
-|------|-------------------|
-| 00:00 | Wireshark capture started |
-| 00:01 | Nmap SYN scan initiated |
-| 00:01 | TCP SYN packets observed |
-| 00:02 | Traffic filtered and reviewed |
-| 00:03 | Packet details analyzed |
-| 00:04 | Findings documented |
+|------|------------------|
+| 21:40 | Wireshark capture started |
+| 21:41 | Nmap SYN scan initiated |
+| 21:41 | Multiple TCP SYN packets observed |
+| 21:42 | SYN filter applied in Wireshark |
+| 21:43 | Packet details analyzed |
+| 21:44 | Findings documented |
 
 ## Summary
-Suspicious packet activity appeared immediately after the scan began and showed repeated SYN-based probing behavior.
+Suspicious SYN packet activity began immediately after the scan was initiated and showed consistent probing behavior across multiple ports.

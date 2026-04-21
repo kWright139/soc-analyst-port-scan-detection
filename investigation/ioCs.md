@@ -1,14 +1,16 @@
 # Indicators of Compromise (IOCs)
 
 ## Network Indicators
+- Source IP: 192.168.239.128
+- Destination IP: 45.33.32.156
 - Protocol: TCP
-- Flag pattern: SYN packets without normal session establishment
-- Behavior: Repeated probing across ports
+- TCP Flag Pattern: SYN packets without completed handshake
 
 ## Behavioral Indicators
 - Rapid connection attempts
-- Reconnaissance pattern
-- Port discovery behavior
+- Multiple destination ports targeted
+- Incomplete TCP sessions
+- Reconnaissance scanning pattern
 
 ## Assessment
-The observed indicators are consistent with suspicious scanning activity. In a production setting, the source system and targeted ports should be reviewed further.
+The observed indicators strongly suggest port scanning activity. In a real-world environment, the source host should be investigated further for potential malicious intent.
